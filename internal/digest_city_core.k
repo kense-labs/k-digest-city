@@ -1,4 +1,4 @@
-namespace core;
+namespace digest_city_core;
 
 import std;
 

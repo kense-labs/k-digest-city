@@ -1,7 +1,7 @@
 namespace digest_city;
 
 import std;
-import .internal.core;
+import .internal.digest_city_core;
 
 struct CityDigest {
     hash:       u64 = 0,
@@ -19,9 +19,9 @@ fn fingerprint_bytes(data: const u8[:], mode: i64, seed: u64, out: CityDigest&) 
     if mode != 0 && mode != 1 {
         return 1;
     }
-    var h = core::city_hash64(data);
+    var h = digest_city_core::city_hash64(data);
     if mode == 1 {
-        h = core::hash_len16(h, seed, core::K2);
+        h = digest_city_core::hash_len16(h, seed, digest_city_core::K2);
     }
     out = CityDigest { hash: h, bytes_seen: data.len };
     return 0;
