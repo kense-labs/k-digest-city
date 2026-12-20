@@ -35,7 +35,7 @@ fn city_hash64(s: const u8[:]) -> u64 {
     if s.len <= 8 {
         var acc: u64 = K2;
         for i in s.len {
-            acc = (acc ^ (s[i] as u64)) * K1;
+            acc = (acc ^ s[i]) * K1;
             acc = shift_mix(acc);
         }
         return hash_len16(acc, mul, K0);
@@ -48,7 +48,7 @@ fn city_hash64(s: const u8[:]) -> u64 {
         off += 8;
     }
     while off < s.len {
-        h = (h ^ (s[off] as u64)) * K1;
+        h = (h ^ s[off]) * K1;
         h = shift_mix(h);
         off += 1;
     }
