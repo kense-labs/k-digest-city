@@ -18,5 +18,12 @@ fn main() {
     var dlong = digest_city::CityDigest { .. };
     assert(digest_city::fingerprint_bytes("", 0, 0, d0) == 0 && d0.hash != 0);
     assert(digest_city::fingerprint_bytes("0123456789abcdefXYZ", 0, 0, dlong) == 0 && dlong.hash != d0.hash);
+
+    assert(digest_city::hash64("abc") != 0 && digest_city::hash64_seeded("abc", 42) == ds.hash);
+    assert(digest_city::hash64_with_seeds("abc", 1, 2) != digest_city::hash64("abc"));
+    assert(digest_city::hash32("abc") != digest_city::hash32("abd"));
+    var hx = str("");
+    assert(digest_city::hex_digest("abc", 0, 0, hx) == 0 && hx.len == 16);
+    assert(digest_city::hex_digest("abc", 9, 0, hx) == 1);
     print("E2E OK");
 }

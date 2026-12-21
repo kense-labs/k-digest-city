@@ -2,6 +2,12 @@
 
 All notable changes to `k-digest-city` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `hash64`, `hash64_seeded`, `hash64_with_seeds`, `hash32`, and `hex_digest` APIs.
+- Avoided redundant `CityDigest` zero-initialization on valid `fingerprint_bytes` calls.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

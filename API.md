@@ -3,8 +3,13 @@
 建议导入名为 `digest_city`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-fingerprint_bytes(input, options) -> Result
-city_diagnostic(error) -> Diagnostic
+fingerprint_bytes(data, mode, seed, out) -> i64
+hash64(data) -> u64
+hash64_seeded(data, seed) -> u64
+hash64_with_seeds(data, seed0, seed1) -> u64
+hash32(data) -> u32
+hex_digest(data, mode, seed, out) -> i64
+city_diagnostic(error) -> const u8[:]
 ```
 
 | 契约 | 含义 |

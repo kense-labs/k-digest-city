@@ -28,4 +28,11 @@ fn main() {
             }
         }
     }
+    let h0 = digest_city::hash64("abc");
+    let hs = digest_city::hash64_seeded("abc", 42);
+    let h2 = digest_city::hash64_with_seeds("abc", 1, 2);
+    let h32 = digest_city::hash32("abc");
+    var hx = str("");
+    let hrc = digest_city::hex_digest("abc", 0, 0, hx);
+    law(idx, true, hrc == 0, h0 != 0 && hs != h0 && h2 != h0 && h32 != 0 && hx.len == 16);
 }
