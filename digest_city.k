@@ -8,13 +8,13 @@ struct CityDigest {
     bytes_seen: i64 = 0,
 }
 
-fn city_diagnostic(rc: i64) -> const u8[:] {
+inline fn city_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "unsupported_mode";
 }
 
 // mode: 0 = unseeded City64, 1 = seeded City64
-fn fingerprint_bytes(data: const u8[:], mode: i64, seed: u64, out: CityDigest&) -> i64 {
+inline fn fingerprint_bytes(data: const u8[:], mode: i64, seed: u64, out: CityDigest&) -> i64 {
     out = CityDigest { .. };
     if mode != 0 && mode != 1 {
         return 1;

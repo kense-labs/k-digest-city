@@ -6,11 +6,11 @@ let K0: u64 = 0xc3a5c85c97cb3127;
 let K1: u64 = 0xb492b66fbe98f273;
 let K2: u64 = 0x9ae16a3b2f90404f;
 
-fn shift_mix(v: u64) -> u64 {
+inline fn shift_mix(v: u64) -> u64 {
     return v ^ (v >> 47);
 }
 
-fn hash_len16(u: u64, v: u64, mul: u64) -> u64 {
+inline fn hash_len16(u: u64, v: u64, mul: u64) -> u64 {
     var a = (u ^ v) * mul;
     a ^= (a >> 47);
     var b = (v ^ a) * mul;
@@ -19,15 +19,18 @@ fn hash_len16(u: u64, v: u64, mul: u64) -> u64 {
     return b;
 }
 
-fn fetch64_le(s: const u8[:], off: i64) -> u64 {
-    var v: u64 = 0;
-    for i in 8 {
-        v |= (s[off + i] as u64) << (8 * i);
-    }
-    return v;
+inline fn fetch64_le(s: const u8[:], off: i64) -> u64 {
+    return (s[off] as u64)
+        | ((s[off + 1] as u64) << 8)
+        | ((s[off + 2] as u64) << 16)
+        | ((s[off + 3] as u64) << 24)
+        | ((s[off + 4] as u64) << 32)
+        | ((s[off + 5] as u64) << 40)
+        | ((s[off + 6] as u64) << 48)
+        | ((s[off + 7] as u64) << 56);
 }
 
-fn city_hash64(s: const u8[:]) -> u64 {
+inline fn city_hash64(s: const u8[:]) -> u64 {
     let mul = K2 + (s.len as u64) * 2;
     if s.len == 0 {
         return K2;
