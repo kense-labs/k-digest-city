@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `0225485fe1b8fc9b8f489702782cd51a36e8df76`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `fc444fdfd607166d9d300a7b4a79d687da1c50b1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K 64 位短串散列 (CityHash64 风格)，支持长度分层混合与分段流式一致性，拒绝未知算法模式。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 16 个，为假的有 16 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 17 个，为假的有 16 个。
 - 输入边界为覆盖空串、"abc"、跨 8 字节边界输入、整块与分段一致及非法模式共 32 组样本。
-- 契约文件 SHA-256 为 `6363e9ac0f780c94cda3a5c0e82340fb1d0b882758f41760b7a483ade847f9eb`。
+- 契约文件 SHA-256 为 `114b3591d2ab25240e94b887d993101b7b19f6165680926d69058d9ebef36300`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
